@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>AquaOS 7</title>
+<meta name="description" content="A glossy Frutiger Aero ocean. Steer the goldfish, pop bubbles to clear the water, and dodge the pop-ups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="title">
+<div id="sea" aria-hidden="true">
+  <img src="assets/img/scene-underwater-fish.jpg" alt="" class="on" style="object-position:68% 100%">
+  <img src="assets/img/scene-lotus-sky.jpg" alt="" style="object-position:34% 50%">
+  <img src="assets/img/scene-meadow-city.jpg" alt="" style="object-position:84% 50%">
+  <div id="murk"></div><div id="rays"></div>
+</div>
+<canvas id="view" role="img" aria-label="AquaOS 7, a fish game. Drag, or use the arrow keys, to steer the goldfish."></canvas>
+<header>
+  <button type="button" class="glass orb" data-leave><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" fill="none" stroke="#fff" stroke-width="1.6"/></svg>Globe</button>
+  <div class="glass" id="hud"><span id="lives" aria-label="Lives"></span><b id="points">0</b></div>
+  <button type="button" class="glass orb" data-mute>Sound on</button>
+</header>
+<p id="toast" role="status"></p>
+<section class="window" id="menu">
+  <div class="bar"><img src="" alt="" id="icon"><span id="cap">aquarium.exe</span><i></i><i></i><i class="x"></i></div>
+  <div class="body">
+    <h1 id="head">AquaOS 7</h1>
+    <p id="text">The water has gone murky. Drag the goldfish, pop bubbles to clear it, and swim away from pop-ups.</p>
+    <p id="best"></p>
+    <button type="button" id="play">Dive in</button>
+  </div>
+</section>
+<script src="../shared/world.js"></script>
+<script src="assets/game.js"></script>
+</body>
+</html>

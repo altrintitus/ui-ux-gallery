@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Crimson Keep</title>
+<meta name="description" content="A one-thumb climbing game in crimson pixel art. Tap to leap between the walls and climb from the metro to the moon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="title">
+<canvas id="view" aria-label="Crimson Keep, a climbing game. Tap or press space to leap to the other wall." role="img"></canvas>
+<div class="bar"><button type="button" class="btn dark" data-leave>Globe</button><button type="button" class="btn dark" data-mute>Sound on</button></div>
+<div id="hud" aria-hidden="true"><b id="height">0m</b><span id="embers"></span><p id="room"></p></div>
+<section id="title"><h1>Crimson Keep</h1><p>The last train has gone. The only way out is up.</p></section>
+<section id="menu">
+  <div id="result" hidden><h2 id="fate"></h2><p id="score"></p></div>
+  <button type="button" class="btn big" id="play">Start climbing</button>
+  <p id="help">Tap to leap to the other wall. Ten embers buy you a shield.</p>
+  <p id="best"></p>
+</section>
+<script src="../shared/world.js"></script>
+<script src="assets/art.js"></script>
+<script src="assets/game.js"></script>
+</body>
+</html>

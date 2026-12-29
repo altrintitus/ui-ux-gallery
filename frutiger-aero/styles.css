@@ -1,209 +1,35 @@
-/* AquaOS 7 — Frutiger Aero desktop-OS product site. CLUTTERED on purpose.
-   Laws: gloss is PAINTED (hard white band), saturation electric, shadows aqua-tinted. */
-:root{
-  --sky:#5AC8F5; --sky-deep:#1A8FCA; --aqua:#22D4C8; --deep:#0A5A8A;
-  --grass:#4DBF5A; --grass-mid:#2DA84A; --cloud:#EEF8FF; --navy:#0C3A52;
-  --fish:#FF7D30; --flare:#FFFBE0; --ir1:#C5A0E8; --ir2:#7FE5E2; --ir3:#A8F0A0;
-}
+/* AquaOS 7: gloss is a painted highlight band over a saturated colour, not just blur */
+:root{--navy:#073a5c;color-scheme:light}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:'Nunito Sans',sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased;
-  background:linear-gradient(180deg,#5AC8F5 0%,#4FBCEE 30%,#2FA6DE 62%,#22C4D0 86%,#22D4C8 100%)}
-.font-display{font-family:'Nunito',sans-serif}
-
-/* ====================== GLOSS CORE (kept) ====================== */
-.btn-aqua{position:relative;display:inline-block;overflow:hidden;cursor:pointer;
-  font-family:'Nunito',sans-serif;font-weight:800;color:#fff;text-decoration:none;
-  padding:14px 30px;border-radius:999px;
-  background:linear-gradient(160deg,#33DDF0 0%,#0891B2 100%);
-  border:1px solid rgba(255,255,255,.65);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 12px rgba(180,240,255,.35),
-    0 6px 24px rgba(0,200,230,.45),0 2px 6px rgba(0,80,140,.25);
-  text-shadow:0 1px 2px rgba(0,90,140,.45);transition:transform .2s,box-shadow .2s}
-.btn-aqua::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.10) 48%,transparent 50%)}
-.btn-aqua::after{content:"";position:absolute;bottom:0;left:10%;width:80%;height:18%;pointer-events:none;
-  background:radial-gradient(ellipse,rgba(255,255,255,.45) 0%,transparent 70%)}
-.btn-aqua:hover{transform:translateY(-2px)}
-.btn-green{background:linear-gradient(160deg,#7FE06A 0%,#2DA84A 100%)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 12px rgba(200,255,190,.4),
-    0 6px 24px rgba(70,200,90,.45),0 2px 6px rgba(20,120,40,.3)!important}
-.orb{position:relative;overflow:hidden;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 32% 28%,#B9F1FF 0%,#38C8E8 42%,#0A87B8 100%);
-  border:1px solid rgba(255,255,255,.7);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(0,110,160,.4),0 6px 20px rgba(0,190,230,.5)}
-.orb::before{content:"";position:absolute;top:6%;left:14%;width:72%;height:42%;border-radius:50%;
-  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.05));pointer-events:none}
-
-/* bubbles */
-.bubble{position:absolute;border-radius:50%;pointer-events:none;border:1px solid rgba(255,255,255,.5);
-  animation:floatUp var(--dur,14s) linear var(--delay,0s) infinite}
-.bubble::before{content:"";position:absolute;top:12%;left:18%;width:38%;height:24%;border-radius:50%;
-  background:rgba(255,255,255,.85);filter:blur(1px);transform:rotate(-18deg)}
-.bubble.b1{background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.55),rgba(197,160,232,.28) 45%,rgba(127,229,226,.34) 72%,rgba(255,255,255,.12))}
-.bubble.b2{background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.55),rgba(127,229,226,.30) 45%,rgba(168,240,160,.32) 72%,rgba(255,255,255,.12))}
-.bubble.b3{background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.55),rgba(168,240,160,.26) 45%,rgba(197,160,232,.30) 72%,rgba(255,255,255,.12))}
-@keyframes floatUp{0%{transform:translate(0,0)}25%{transform:translate(var(--sx,24px),-25vh)}
-  50%{transform:translate(0,-50vh)}75%{transform:translate(calc(var(--sx,24px)*-1),-75vh)}100%{transform:translate(0,-105vh)}}
-
-.caustics{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.9;
-  background-image:radial-gradient(ellipse 60px 24px at 20% 30%,rgba(255,255,255,.85),transparent 60%),
-    radial-gradient(ellipse 90px 34px at 65% 60%,rgba(255,255,255,.7),transparent 60%),
-    radial-gradient(ellipse 44px 18px at 85% 25%,rgba(255,255,255,.8),transparent 60%),
-    radial-gradient(ellipse 70px 26px at 40% 80%,rgba(255,255,255,.75),transparent 60%);
-  background-size:340px 220px,420px 260px,300px 200px,380px 240px;animation:causticShift 14s linear infinite}
-@keyframes causticShift{to{background-position:340px 60px,-420px 40px,300px -50px,-380px -30px}}
-
-.flare{position:absolute;pointer-events:none;border-radius:50%;
-  background:radial-gradient(circle,var(--flare),rgba(255,251,224,.5) 18%,rgba(255,251,224,.12) 45%,transparent 70%);
-  animation:flarePulse 4s ease-in-out infinite}
-@keyframes flarePulse{0%,100%{opacity:.55}50%{opacity:1}}
-
-.fish{position:absolute;pointer-events:none;animation:swim var(--dur,9s) ease-in-out infinite alternate}
-@keyframes swim{0%{transform:translateX(0) scaleX(1)}45%{transform:translateX(var(--dx,60px)) scaleX(1)}
-  50%{transform:translateX(var(--dx,60px)) scaleX(-1)}95%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
-/* fish that cross the WHOLE page */
-.fish-cross{position:absolute;pointer-events:none;animation:crossSwim var(--dur,26s) linear var(--delay,0s) infinite}
-@keyframes crossSwim{0%{transform:translateX(-8vw) scaleX(1)}49.9%{transform:translateX(108vw) scaleX(1)}
-  50%{transform:translateX(108vw) scaleX(-1)}100%{transform:translateX(-8vw) scaleX(-1)}}
-
-.cloud{position:absolute;pointer-events:none;filter:blur(.5px);animation:cloudDrift var(--dur,50s) linear infinite alternate}
-@keyframes cloudDrift{from{transform:translate(0,0)}to{transform:translate(-80px,6px)}}
-
-/* ====================== AERO WINDOW CHROME ====================== */
-.window{position:relative;border-radius:9px;overflow:hidden;
-  background:rgba(238,248,255,.86);
-  border:1px solid rgba(255,255,255,.9);
-  box-shadow:0 0 0 4px rgba(120,200,240,.35),0 0 0 5px rgba(255,255,255,.5),
-    0 14px 44px rgba(0,120,190,.45),inset 0 0 0 1px rgba(255,255,255,.6)}
-.titlebar{position:relative;display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;
-  background:linear-gradient(180deg,rgba(255,255,255,.85) 0%,rgba(190,230,250,.75) 46%,rgba(140,205,240,.72) 52%,rgba(180,225,248,.8) 100%);
-  border-bottom:1px solid rgba(120,180,220,.55);backdrop-filter:blur(2px)}
-.titlebar .t-ico{width:18px;height:18px;flex:none}
-.titlebar .t-text{font-family:'Nunito',sans-serif;font-weight:800;font-size:13.5px;color:#0C3A52;
-  text-shadow:0 1px 0 rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.t-btns{margin-left:auto;display:flex;gap:6px}
-.t-btn{width:26px;height:17px;border-radius:4px;display:grid;place-items:center;cursor:pointer;
-  border:1px solid rgba(90,140,180,.6);color:#0C3A52;font-size:10px;line-height:1;
-  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(190,225,245,.9));
-  box-shadow:inset 0 1px 0 #fff}
-.t-btn.close{background:linear-gradient(180deg,#FF9F8A,#E4573D);color:#fff;border-color:rgba(160,50,30,.6)}
-.t-btn:hover{filter:brightness(1.08)}
-.win-body{position:relative;padding:26px}
-.win-status{display:flex;gap:14px;align-items:center;padding:5px 12px;font-size:11.5px;color:#41637d;
-  background:linear-gradient(180deg,rgba(225,242,252,.9),rgba(200,230,248,.9));border-top:1px solid rgba(140,190,225,.5)}
-
-/* ====================== MENU BAR (top) ====================== */
-.menubar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:2px;height:34px;
-  padding:0 10px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(170,220,246,.65));
-  backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.8);
-  box-shadow:0 2px 14px rgba(0,140,210,.3);font-size:13px;font-weight:700;color:#0C3A52}
-.menu-item{position:relative;padding:5px 12px;border-radius:5px;cursor:default}
-.menu-item:hover{background:linear-gradient(180deg,#7CCDF2,#3AA0DA);color:#fff;text-shadow:0 1px 2px rgba(0,80,130,.5)}
-.menu-drop{display:none;position:absolute;top:100%;left:0;min-width:210px;padding:5px;z-index:70;
-  background:rgba(240,250,255,.97);border:1px solid rgba(140,200,235,.8);border-radius:7px;
-  box-shadow:0 10px 30px rgba(0,110,180,.35);color:#0C3A52;text-shadow:none;font-weight:600}
-.menu-item:hover .menu-drop{display:block}
-.menu-drop a{display:flex;justify-content:space-between;gap:18px;padding:6px 12px;border-radius:4px;color:inherit;text-decoration:none;font-size:12.5px}
-.menu-drop a:hover{background:linear-gradient(180deg,#7CCDF2,#3AA0DA);color:#fff}
-.menu-drop .sep{height:1px;margin:4px 8px;background:rgba(120,180,220,.4)}
-.menu-drop .kbd{opacity:.55;font-size:11px}
-
-/* ====================== TASKBAR (bottom) ====================== */
-.taskbar{position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:8px;height:52px;
-  padding:0 10px;
-  background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(150,212,244,.6) 46%,rgba(30,120,180,.72) 52%,rgba(16,100,160,.78) 100%);
-  backdrop-filter:blur(10px) saturate(170%);border-top:1px solid rgba(255,255,255,.85);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 -4px 20px rgba(0,100,170,.4)}
-.start-orb{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;
-  background:radial-gradient(circle at 32% 28%,#C0F2FF,#2FB8E8 45%,#0870A8 100%);
-  border:1px solid rgba(255,255,255,.8);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -5px 10px rgba(0,90,150,.5),0 0 16px rgba(90,220,255,.8)}
-.task-btn{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:7px;
-  color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;text-shadow:0 1px 2px rgba(0,70,120,.6);
-  background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.08) 48%,rgba(0,60,110,.12));
-  border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-.task-btn:hover{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.16) 48%,rgba(0,60,110,.08))}
-.tray{margin-left:auto;display:flex;align-items:center;gap:10px;color:#fff;font-size:12px;font-weight:700;
-  text-shadow:0 1px 2px rgba(0,70,120,.6);padding:6px 12px;border-radius:7px;
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35)}
-
-/* ====================== DESKTOP CLUTTER ====================== */
-.desk-icon{width:86px;display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;cursor:pointer}
-.desk-icon span{font-size:11.5px;font-weight:700;color:#fff;text-align:center;line-height:1.25;
-  text-shadow:0 1px 3px rgba(0,60,110,.9),0 0 6px rgba(0,80,140,.6)}
-.desk-icon:hover span{background:rgba(90,180,235,.55);border-radius:3px}
-
-.msn-chip{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;
-  background:rgba(238,248,255,.9);border:1px solid rgba(255,255,255,.9);
-  box-shadow:0 0 0 3px rgba(120,200,240,.35),0 10px 26px rgba(0,120,190,.4)}
-.status-dot{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B9FFC2,#25B93F 60%,#127A26);
-  box-shadow:0 0 6px rgba(60,220,90,.8)}
-
-.sticky{background:linear-gradient(180deg,#FFF9B8,#F7E97B);border:1px solid rgba(180,150,40,.4);
-  box-shadow:0 8px 20px rgba(120,100,20,.3);transform:rotate(3deg);
-  font-family:'Comic Sans MS','Comic Sans',cursive;color:#5b4a10;font-size:13px;line-height:1.5}
-
-/* 88x31 badges */
-.badge{width:88px;height:31px;flex:none;display:grid;place-items:center;border-radius:3px;overflow:hidden;
-  font-family:'Nunito',sans-serif;font-weight:900;font-size:9px;letter-spacing:.04em;line-height:1.1;text-align:center;
-  border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 8px rgba(0,90,150,.4);
-  position:relative;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35)}
-.badge::before{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.06) 48%,transparent 50%)}
-
-/* hit counter */
-.counter{display:inline-flex;gap:2px}
-.counter b{width:16px;height:24px;display:grid;place-items:center;border-radius:2px;
-  font-family:'Courier New',monospace;font-size:15px;font-weight:900;color:#7CFF9E;
-  background:linear-gradient(180deg,#03150a,#0a2f16);border:1px solid #0a4020;text-shadow:0 0 5px #52ff8a}
-
-/* marquee */
-.marquee{overflow:hidden;white-space:nowrap;position:relative}
-.marquee > div{display:inline-block;animation:marq 18s linear infinite;padding-left:100%}
-@keyframes marq{to{transform:translateX(-100%)}}
-
-/* media player EQ */
-.eq{display:flex;align-items:flex-end;gap:2px;height:26px}
-.eq i{width:4px;border-radius:1px;background:linear-gradient(180deg,#8FFFB0,#18B4D8);
-  animation:eqB var(--d,.7s) ease-in-out infinite alternate}
-@keyframes eqB{from{height:18%}to{height:100%}}
-.lcd{font-family:'Courier New',monospace;font-weight:900;color:#7CE8FF;text-shadow:0 0 8px rgba(80,220,255,.9);
-  background:linear-gradient(180deg,#04283c,#083a54);border:1px solid rgba(120,200,240,.5);border-radius:4px}
-
-/* seek/progress */
-.seek{height:8px;border-radius:999px;background:linear-gradient(180deg,#0a3a52,#0e567a);
-  border:1px solid rgba(255,255,255,.4);position:relative;overflow:hidden}
-.seek i{position:absolute;inset:0;width:var(--p,42%);border-radius:inherit;
-  background:linear-gradient(180deg,#9FF2FF,#22B8E8 55%,#0F94CC);box-shadow:0 0 10px rgba(90,220,255,.8)}
-
-/* polaroid-framed era photos (collage clutter) */
-.polaroid{background:#fff;padding:7px 7px 26px;border:1px solid rgba(160,200,225,.7);
-  box-shadow:0 10px 28px rgba(0,110,180,.45),inset 0 1px 0 #fff;position:relative}
-.polaroid img{display:block;width:100%;height:auto}
-.polaroid figcaption{position:absolute;bottom:5px;left:0;right:0;text-align:center;
-  font-family:'Nunito',sans-serif;font-weight:800;font-size:10.5px;color:#41637d}
-
-/* real userbars (350×19) */
-.userbar{display:block;width:350px;max-width:100%;height:19px;image-rendering:auto;
-  border:1px solid rgba(255,255,255,.35);box-shadow:0 2px 8px rgba(0,60,110,.5)}
-
-/* transparent landscape strips */
-.fg-strip{display:block;width:100%;pointer-events:none;user-select:none}
-
-/* wallpaper thumbnails */
-.wp{border-radius:8px;border:2px solid rgba(255,255,255,.85);overflow:hidden;position:relative;
-  box-shadow:0 6px 18px rgba(0,110,180,.4);transition:transform .18s}
-.wp:hover{transform:scale(1.05) rotate(-1deg)}
-
-/* focus / selection / scrollbar */
-a:focus-visible,button:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
-::selection{background:var(--aqua);color:#fff}
-::-webkit-scrollbar{width:14px}
-::-webkit-scrollbar-track{background:linear-gradient(90deg,#BEE6F8,#D8F1FC)}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#7CCDF2,#2E8FC7);border-radius:999px;border:3px solid #CFEFFB;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
-
-@media (prefers-reduced-motion: reduce){
-  .bubble,.caustics,.flare,.fish,.fish-cross,.cloud,.eq i,.marquee>div{animation:none}
-}
+html,body{height:100%;margin:0;overflow:hidden;background:#1187c9;color:var(--navy);font:400 17px/1.45 "Istok Web","Frutiger","Segoe UI",sans-serif;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+p,h1{margin:0}
+#sea,#sea *{position:absolute;inset:0;width:100%;height:100%}#sea{position:fixed;overflow:hidden}
+#sea img{object-fit:cover;filter:blur(1.2px);transform:scale(1.02);opacity:0;transition:opacity 1.6s}#sea img.on{opacity:1}
+#murk{background:linear-gradient(#8d9b86,#4b6456 60%,#33493f);opacity:.62;transition:opacity .8s}
+#rays{background:linear-gradient(104deg,transparent 30%,#ffffff2e 36%,transparent 43%,transparent 50%,#ffffff24 57%,transparent 66%);animation:ray 9s ease-in-out infinite alternate}
+@keyframes ray{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
+#view{position:fixed;inset:0;width:100%;height:100%}
+.glass{border:1px solid #ffffffc9;border-radius:99px;color:#fff;text-shadow:0 1px 3px #053a63;background:linear-gradient(#ffffffb0,#ffffff38 49%,#0a6fb052 50%,#4fd0ffa0);box-shadow:0 0 0 1px #0b558070,0 5px 16px #0447724d,inset 0 -6px 12px #9cecff80}
+header{position:fixed;z-index:3;inset:12px 12px auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.orb{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;font:700 15px/1 "Istok Web",sans-serif;cursor:pointer;touch-action:manipulation}
+#hud{display:flex;align-items:center;gap:10px;height:48px;padding:0 18px;visibility:hidden}#hud b{font-size:26px;line-height:1}
+#lives{display:flex;gap:3px}#lives svg{width:17px;height:22px;filter:drop-shadow(0 1px 2px #06406a80)}
+[data-state=play] #hud,[data-state=over] #hud{visibility:visible}
+[data-state=play] [data-mute]{visibility:hidden}
+#toast{position:fixed;z-index:2;inset:23% 16px auto;text-align:center;color:#fff;font-weight:700;font-size:clamp(25px,6vw,42px);line-height:1.15;text-shadow:0 2px 14px #04527f,0 0 3px #04527f;opacity:0;transform:scale(.92);transition:.35s;pointer-events:none}#toast.show{opacity:1;transform:none}
+.window{position:fixed;z-index:4;left:50%;top:53%;width:min(92vw,430px);transform:translate(-50%,-50%);border-radius:12px;padding:0 7px 7px;border:1px solid #0a4d78;background:linear-gradient(#e9faffd9,#8fd4f7c4 18px,#4fb0e5b8 19px,#a5e1fbcc);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:inset 0 0 0 1px #fffffff0,0 20px 60px #02355a94;transition:opacity .25s,visibility .25s}
+[data-state=play] .window{opacity:0;visibility:hidden}
+.bar{display:flex;align-items:center;gap:6px;height:38px;font-weight:700;font-size:15px;text-shadow:0 0 8px #fff,0 0 8px #fff;padding:0 3px}.bar img{width:28px;height:20px;object-fit:contain}.bar span{margin-right:auto}
+.bar i{width:27px;height:19px;border-radius:4px;border:1px solid #2a6f9b;background:linear-gradient(#fff,#cdeafa 48%,#8fcdf0 50%,#d4f1ff);position:relative}
+.bar i::after{content:"";position:absolute;left:7px;right:7px;bottom:5px;height:2px;background:#164f77}.bar i:nth-of-type(2)::after{top:4px;height:7px;background:none;border:1.5px solid #164f77}
+.bar .x{width:40px;border-color:#8e2412;background:linear-gradient(#ffc3b2,#ee7759 48%,#cf3514 50%,#ff9a6d)}.bar .x::after{left:13px;right:13px;top:8px;height:2px;background:#fff;transform:rotate(45deg);box-shadow:none}.bar .x::before{content:"";position:absolute;left:13px;right:13px;top:8px;height:2px;background:#fff;transform:rotate(-45deg)}
+.body{border-radius:6px;border:1px solid #2f83b4;padding:22px 22px 24px;text-align:center;background:radial-gradient(120% 75% at 50% 112%,#93e36bcc,#c9f3a900 70%),linear-gradient(#fff,#e3f6ff 60%,#c8effc)}
+h1{font-size:clamp(40px,12vw,54px);line-height:1.05;letter-spacing:-.02em;font-weight:700;color:#0a6dab}
+.body p{margin-top:10px}#best{font-weight:700;color:#20702a}#best:empty{display:none}
+#play{margin-top:20px;border:1px solid #1b6e13;border-radius:99px;min-height:56px;padding:0 44px;font:700 22px/1 "Istok Web",sans-serif;color:#fff;text-shadow:0 1px 3px #0c4a08;cursor:pointer;touch-action:manipulation;
+ background:radial-gradient(90% 60% at 50% 105%,#d8ff7a,transparent),linear-gradient(#c5f59b,#66c93a 48%,#2f9d17 50%,#5fcb2d);box-shadow:inset 0 0 0 1px #ffffffa0,0 5px 14px #1c6b1570}
+#play:hover{filter:brightness(1.07)}#play:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #ffb52e;outline-offset:3px}
+@media(max-height:480px){.window{top:56%}.body{padding:12px 20px 14px}h1{font-size:32px}#play{margin-top:10px;min-height:46px}}
+@media(prefers-reduced-motion:reduce){#rays{animation:none}}
+.bar span{white-space:nowrap}.bar i{flex:none}
