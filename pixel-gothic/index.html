@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Crimson Keep</title>
-<meta name="description" content="A one-thumb climbing game in crimson pixel art. Tap to leap between the walls and climb from the metro to the moon.">
+<meta name="description" content="A one-thumb climbing game in crimson pixel art. Leap between the walls, slice the bats, beat the dragon and reach the moon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
@@ -12,17 +12,28 @@
 </head>
 <body data-state="title">
 <canvas id="view" aria-label="Crimson Keep, a climbing game. Tap or press space to leap to the other wall." role="img"></canvas>
-<div class="bar"><button type="button" class="btn dark" data-leave>Globe</button><button type="button" class="btn dark" data-mute>Sound on</button></div>
-<div id="hud" aria-hidden="true"><b id="height">0m</b><span id="embers"></span><p id="room"></p></div>
-<section id="title"><h1>Crimson Keep</h1><p>The last train has gone. The only way out is up.</p></section>
+<div id="flash" aria-hidden="true"></div>
+<div id="hud" aria-hidden="true"><b id="score">0</b><span id="embers"></span></div>
+<div id="track" aria-hidden="true"><i id="dot"></i></div>
+<div id="pops" aria-hidden="true"></div>
+<p id="room" aria-hidden="true"></p>
+<p id="hint" aria-hidden="true">Tap!</p>
+<p id="toast" role="status"></p>
+<div class="bar"><button type="button" class="btn dark" data-leave>Globe</button><button type="button" class="btn dark icon" id="pause" aria-label="Pause"><i></i><i></i></button><button type="button" class="btn dark icon" data-mute></button></div>
+<section id="title"><h1>Crimson Keep</h1></section>
 <section id="menu">
-  <div id="result" hidden><h2 id="fate"></h2><p id="score"></p></div>
+  <div id="result" hidden><h2 id="fate"></h2><p id="tally"></p></div>
   <button type="button" class="btn big" id="play">Start climbing</button>
-  <p id="help">Tap to leap to the other wall. Ten embers buy you a shield.</p>
+  <button type="button" class="btn dark" id="daily">Today’s climb</button>
   <p id="best"></p>
+  <div id="extras">
+    <ul id="goals" aria-label="Next goals"></ul>
+    <div id="capes" role="group" aria-label="Capes"></div><p id="cape"></p>
+  </div>
 </section>
 <script src="../shared/world.js"></script>
 <script src="assets/art.js"></script>
+<script src="assets/tower.js"></script>
 <script src="assets/game.js"></script>
 </body>
 </html>
