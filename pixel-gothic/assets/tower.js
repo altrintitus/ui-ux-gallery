@@ -1,0 +1,43 @@
+/* The inside of the tower: eight zones, each with its own walls, dressing, room and danger. */
+const Tower = (() => {
+  const { R, hash, glow, bricks, torch, banner, scenes, disc } = Keep, PW = 130, WALL = 11, ZONE = 400, TH = 80;
+  const make = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); return c; };
+  const tint = (a, b) => (g, w = 10, h = 5) => bricks(g, 0, 0, PW, TH, [a, ...b], w, h);
+  const arcade = (g, x, y, c) => { R(g, x, y, 18, 34, c); R(g, x, y, 2, 34, '#ffffff40'); R(g, x + 15, y, 3, 34, '#00000055'); R(g, x, y, 18, 5, '#ffc766'); R(g, x + 3, y + 8, 12, 10, '#0a0d14'); R(g, x + 1, y + 20, 16, 4, '#30384a'); R(g, x + 4, y + 20, 2, 2, '#f04a48'); R(g, x + 10, y + 21, 3, 1, '#7ff0ff'); };
+  const bottles = (g, y) => { R(g, 14, y, 102, 2, '#94664a'); R(g, 14, y + 2, 102, 1, '#2b1712'); for (let x = 17; x < 112; x += 8) { const k = hash(x, y); if (k < 40) continue; const h = 6 + k % 5; R(g, x, y - h, 5, h, ['#a31621', '#3f7f92', '#b98a4a', '#4f7a4a'][k % 4]); R(g, x + 1, y - h - 2, 3, 2, '#a9b4c2'); R(g, x, y - h + 1, 1, h - 2, '#ffffff70'); } };
+  /* build() is painted once; tick() adds the few parts that move */
+  const ZONES = [
+    { id: 'metro', name: 'Old Town metro', wall: ['#39454a', '#7e8c8b', '#8e9b97', '#b1bab3'], lip: '#d8ddd2', back(g) { tint('#1b242b', ['#28343c', '#2d3a42', '#36464e'])(g, 12, 6); R(g, 0, 30, PW, 4, '#8f1420'); [[30, 42], [82, 42]].forEach(([x, y], i) => { R(g, x - 1, y - 1, 22, 30, '#0a0e15'); R(g, x, y, 20, 28, i ? '#365a7b' : '#7d101b'); R(g, x + 3, y + 5, 14, 9, i ? '#e9ead6' : '#ffc766'); R(g, x + 3, y + 18, 14, 2, '#efecdd'); R(g, x + 3, y + 22, 9, 2, '#efecdd'); }); R(g, 14, 0, 4, TH, '#46555e'); R(g, 14, 0, 1, TH, '#7d929c'); R(g, 13, 60, 6, 4, '#5d6f79'); }, tick(g, y, t) { R(g, 58, y + 8, 14, 3, (t >> 1) % 17 ? '#e6f3df' : '#5d6f79'); glow(g, 65, y + 12, 22, '210,240,220', .16); } },
+    { id: 'cup', name: 'The Crimson Cup', wall: ['#2a1a22', '#5c3440', '#6a3d4a', '#8a5560'], lip: '#d59a7a', back(g) { tint('#170f18', ['#241823', '#2a1c29', '#352434'])(g); banner(g, 22, 12, 40); banner(g, 94, 12, 40); R(g, 50, 24, 30, 36, '#0c0a12'); R(g, 53, 20, 24, 4, '#0c0a12'); R(g, 52, 56, 26, 4, '#8d6a42'); R(g, 59, 34, 12, 9, '#d99a35'); R(g, 60, 34, 3, 9, '#fff0bd'); R(g, 57, 35, 2, 5, '#d99a35'); R(g, 71, 35, 2, 5, '#d99a35'); R(g, 63, 43, 4, 6, '#94571f'); R(g, 60, 49, 10, 3, '#ffd98c'); }, tick(g, y, t) { const k = t % 40; if (k < 5) R(g, 61 + k, y + 35 + k, 2, 2, '#fff'); glow(g, 65, y + 42, 24, '255,200,110', .14); } },
+    { id: 'counter', name: 'The keeper’s bar', wall: ['#2b1712', '#5f3c2a', '#6d4631', '#8f6143'], lip: '#d79e70', back(g) { R(g, 0, 0, PW, TH, '#2a1914'); for (let x = 0; x < PW; x += 13) { R(g, x, 0, 12, TH, hash(x, 3) > 120 ? '#331f18' : '#38231b'); R(g, x, 0, 1, TH, '#4a3024'); } bottles(g, 26); bottles(g, 60); }, tick(g, y, t) { torch(g, 64, y + 44, t); } },
+    { id: 'console', name: 'Console Hall', wall: ['#1a2440', '#33477c', '#3a5190', '#5673bd'], lip: '#9db8ff', back(g) { tint('#121830', ['#1b2445', '#202b50', '#293664'])(g); arcade(g, 24, 38, '#a31621'); arcade(g, 56, 38, '#2f6f8d'); arcade(g, 88, 38, '#6a3f8d'); R(g, 0, 72, PW, 8, '#0c1022'); R(g, 0, 72, PW, 1, '#3a5190'); [[30, 10], [74, 10]].forEach(([x, y]) => { R(g, x, y, 26, 18, '#0a0e1c'); R(g, x + 1, y + 1, 24, 16, '#ffc766'); R(g, x + 8, y + 4, 10, 10, '#d3202b'); R(g, x + 11, y + 6, 2, 3, '#fff'); }); }, tick(g, y, t) { [27, 59, 91].forEach((x, i) => { R(g, x, y + 46, 12, 10, ['#421227', '#0f3a46', '#2c1a4a'][i]); R(g, x + 1 + (t >> 1) % 9, y + 47 + (t + i * 5 >> 2) % 7, 2, 2, '#fff'); R(g, x + 9 - (t >> 2) % 9, y + 53, 3, 1, '#ffc766'); }); } },
+    { id: 'sim', name: 'Sim Pit', wall: ['#22262c', '#4d545e', '#59616c', '#7c8794'], lip: '#e6e9ec', back(g) { tint('#15181d', ['#20242b', '#252a32', '#2f353f'])(g, 16, 8); for (let x = 12; x < 118; x += 8) for (let y = 0; y < 2; y++) R(g, x, 8 + y * 8, 8, 8, (x / 8 + y | 0) % 2 ? '#efecdd' : '#0a0d14'); [[34, 52], [66, 46], [98, 54]].forEach(([x, y]) => { disc(g, x, y, 13, '#0b0d11'); disc(g, x, y, 12, '#2a2e35'); disc(g, x, y, 7, '#8d99a5'); disc(g, x, y, 4, '#d3202b'); }); }, tick(g, y, t) { [34, 66, 98].forEach((x, i) => { const a = t * .3 + i; for (let k = 0; k < 3; k++) R(g, x + Math.cos(a + k * 2.09) * 6 - 1, y + [52, 46, 54][i] + Math.sin(a + k * 2.09) * 6 - 1, 2, 2, '#0b0d11'); }); } },
+    { id: 'vr', name: 'VR Vault', wall: ['#1c0713', '#5a1236', '#741746', '#b12467'], lip: '#ff7ab0', back(g) { R(g, 0, 0, PW, TH, '#10050f'); for (let x = 1; x < PW; x += 16) R(g, x, 0, 1, TH, '#4d1230'); for (let y = 0; y < TH; y += 16) R(g, 0, y, PW, 1, '#4d1230'); [[33, 16], [81, 48], [49, 64]].forEach(([x, y]) => { R(g, x, y, 16, 16, '#2b0b20'); R(g, x, y, 16, 1, '#ff5a94'); R(g, x, y, 1, 16, '#ff5a94'); }); }, tick(g, y, t) { for (let i = 0; i < 5; i++) { const q = (t * 2 + i * 37) % 130; R(g, q, y + 16 * (i % 5), 7, 1, '#ff9ac0'); } const a = Math.sin(t * .1) * 9; R(g, 60, y + 30 + a, 10, 10, '#d3205a'); R(g, 60, y + 30 + a, 10, 1, '#ffd0e0'); R(g, 60, y + 30 + a, 1, 10, '#ff7ab0'); } },
+    { id: 'pc', name: 'The PC Throne', wall: ['#111c22', '#25414a', '#2b4b55', '#3f6c78'], lip: '#7ff0e0', back(g) { tint('#0b1216', ['#121d23', '#152228', '#1c2d35'])(g); [18, 50, 82].forEach(x => { R(g, x, 4, 28, 72, '#0a0e12'); R(g, x, 4, 1, 72, '#3f5c66'); for (let y = 8; y < 72; y += 8) { R(g, x + 2, y, 24, 6, '#1b2930'); R(g, x + 2, y, 24, 1, '#35505a'); } }); }, tick(g, y, t) { [18, 50, 82].forEach(x => { for (let q = 8; q < 72; q += 8) for (let i = 0; i < 4; i++) { const v = hash(x + i, q + (t >> 2)); if (v > 90) R(g, x + 5 + i * 5, y + q + 3, 2, 2, v > 220 ? '#ff5a4d' : v > 160 ? '#7ff0e0' : '#2fa89a'); } }); } },
+    { id: 'hall', name: 'The great hall', wall: ['#1a2234', '#45567a', '#50638a', '#7389b5'], lip: '#b9cdf0', back(g) { tint('#10151f', ['#1a2233', '#1f283c', '#28334b'])(g); [24, 78].forEach((x, i) => { R(g, x - 2, 8, 32, 66, '#0a0e15'); R(g, x + 4, 4, 20, 4, '#0a0e15'); for (let a = 0; a < 4; a++) for (let b = 0; b < 8; b++) R(g, x + a * 7, 10 + b * 8, 6, 7, ['#a31621', '#4f7791', '#d99a35', '#e3454a', '#365a7b', '#8f1420'][hash(a + i * 9, b) % 6]); }); }, tick(g, y, t) { torch(g, 64, y + 40, t); } }
+  ];
+  const TOP = ZONES.length * ZONE;
+  ZONES.forEach((z, i) => {
+    z.y = i * ZONE; z.h = scenes[z.id].h; z.roomY = z.y + 110; z.tile = make(PW, TH, g => z.back(g)); z.at = -99; z.bg = make(PW, z.h, () => {}); z.out = make(PW, z.h, () => {});
+    z.side = make(WALL, 48, g => { bricks(g, 0, 0, WALL, 48, z.wall, 11, 6); R(g, WALL - 1, 0, 1, 48, z.lip); R(g, WALL - 2, 0, 1, 48, z.wall[1]); });
+  });
+  const sky = make(WALL, 48, g => { bricks(g, 0, 0, WALL, 48, ['#1a2234', '#35425c', '#3d4c69', '#53678a'], 11, 6); R(g, WALL - 1, 0, 1, 48, '#9fb4d2'); for (let y = 4; y < 30; y++) if (hash(3, y) > 60) R(g, hash(1, y) % 9, y, 2, 1, y % 3 ? '#a31621' : '#e2383b'); });
+  const paint = () => ZONES.forEach(z => { scenes[z.id].build(z.bg.getContext('2d'), PW, z.h); z.at = -99; });
+  paint();
+  const zoneAt = y => ZONES[Math.min(ZONES.length - 1, Math.max(0, Math.floor(y / ZONE)))];
+  /* draw everything behind the action. sy turns tower height into a screen row. */
+  function draw(g, H, sy, heroY, t, light) {
+    for (const z of ZONES) {
+      const y0 = sy(z.y), y1 = sy(z.y + ZONE); if (y1 > H || y0 < 0) continue;
+      g.save(); g.beginPath(); g.rect(0, y1, PW, y0 - y1); g.clip();
+      for (let y = y0 - TH; y > y1 - TH; y -= TH) if (y < H && y > -TH) { g.drawImage(z.tile, 0, y); z.tick(g, y, t); }
+      const ry = sy(z.roomY + z.h); if (ry < H && ry > -z.h) { if (t - z.at > 2 || t < z.at) { z.at = t; const o = z.out.getContext('2d'); o.drawImage(z.bg, 0, 0); scenes[z.id].tick(o, PW, z.h, t); } g.drawImage(z.out, 0, ry); R(g, 0, ry - 4, PW, 4, '#0a0e15'); R(g, 0, ry - 5, PW, 1, z.lip); R(g, 0, ry + z.h, PW, 4, '#0a0e15'); }
+      // rooms wake up as the hero gets close
+      const near = heroY > z.y - 30 && heroY < z.y + ZONE; g.fillStyle = `rgba(9,12,20,${light ? .1 : near ? .3 : .62})`; g.fillRect(0, y1, PW, y0 - y1); g.restore();
+      R(g, 0, y1 - 1, PW, 3, '#0a0e15'); R(g, 0, y1 - 2, PW, 1, z.lip);
+      for (let y = y0 - 48; y > y1 - 48; y -= 48) if (y < H && y > -48) { const c = Math.max(0, y1 - y); g.drawImage(z.side, 0, c, WALL, 48 - c, 0, y + c, WALL, 48 - c); g.save(); g.translate(PW, 0); g.scale(-1, 1); g.drawImage(z.side, 0, c, WALL, 48 - c, 0, y + c, WALL, 48 - c); g.restore(); }
+    }
+    for (let y = sy(TOP) - 48; y > -48; y -= 48) if (y < H) { g.drawImage(sky, 0, y); g.save(); g.translate(PW, 0); g.scale(-1, 1); g.drawImage(sky, 0, y); g.restore(); }
+  }
+  return { ZONES, ZONE, TOP, PW, WALL, draw, zoneAt, paint, make };
+})();

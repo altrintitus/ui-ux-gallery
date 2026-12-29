@@ -1,41 +1,27 @@
-# UI/UX Design Gallery
+# Overworld
 
-A personal reference library of UI/UX web designs. Each design is a **self-contained,
-responsive, zero-build page** — open the HTML and it runs. Browse for a style, then lift the
-markup, palette, or a component straight into a real project.
+A small 3D planet where each region is a different design style. Spin the globe, pick a region, and play its game. Works with one thumb on a phone, or with a mouse or keyboard on a computer.
 
-## Browse
+| Region | Style | Game |
+|---|---|---|
+| **Crimson Keep** | Crimson retro pixel art | Tap to leap between the walls, up eight rooms that each bring a new danger, to the dragon and the moon |
+| **AquaOS 7** | Frutiger Aero | Swim into each pop-up's red ✕ to close it, beat the installers, and rise from the reef to the aurora |
+| Under the clouds | Not yet | Unlocks when a new world is added |
 
-Open **[`gallery.html`](gallery.html)** in a browser — a grid of every design with tag filters
-and search. Or open a folder directly:
+## Run it
 
-- `<design>/desktop.html` — desktop layout
-- `<design>/mobile.html` — mobile layout
-- `<design>/NOTES.md` — palette, fonts, and what's worth reusing
-
-## Designs
-
-- **[pixel-gothic](pixel-gothic/)** — Crimson Keep, a pixel-art gothic gaming-lounge landing
-  (a lone-hero pixelscape). Hand-rendered pixel scene, game-UI panels, desktop + mobile.
-- **[frutiger-aero](frutiger-aero/)** — AquaOS 7, a cluttered Frutiger Aero fake-OS product
-  site: Aero-glass windows, taskbar, real era imagery, fish, bubbles, badges, marquee.
-
-## Structure
+There is nothing to build. Serve the folder and open it:
 
 ```
-<design>/
-├── desktop.html      # desktop layout
-├── mobile.html       # mobile layout
-├── styles.css
-├── assets/           # scripts, art
-├── NOTES.md          # palette / fonts / what to reuse
-└── preview/          # desktop.png + mobile.png
-gallery.html          # the browse surface
-gallery-data.js       # gallery index
+npx http-server .
 ```
 
-## Conventions
+## Add a world
 
-- Plain **HTML + Tailwind (CDN) + vanilla JS** — no build step, no dependencies to install.
-- Each design is **self-contained** — it copies out as a single folder.
-- Every design ships **both layouts**, a `NOTES.md`, and **preview images**.
+1. Put its page in a new folder. Load `shared/world.js` for the globe button, sound, music, goals, the daily run and best scores.
+2. In `worlds.js`, give one of the locked regions an `id`, `name`, `line`, `page`, `save` key (best score), `goals` key and `of` (how many goals).
+3. In `globe/globe.js`, add what stands on that region to `looks`. In `globe/styles.css`, dress the card and sky for that `id`, and add its `sky-` layer to `index.html`.
+
+## Credits
+
+[three.js](https://threejs.org) (MIT) draws the globe. All the art, music and sound is made in code.
